@@ -430,7 +430,7 @@ class BankAccountsTest extends TestCase
     public function it_creates_an_rtp_bank_account(): void
     {
         $mockedRtpAccount = [
-            'id' => 'ba_JW5ZtlKMlgS1',
+            'id' => 'ba_000000000000',
             'type' => 'rtp',
             'name' => 'John Doe RTP',
             'beneficiary_name' => 'John Doe',
@@ -467,7 +467,7 @@ class BankAccountsTest extends TestCase
 
         $this->assertTrue($response->isSuccess());
         $this->assertNull($response->error);
-        $this->assertEquals('ba_JW5ZtlKMlgS1', $response->data->id);
+        $this->assertEquals('ba_000000000000', $response->data->id);
         $this->assertEquals('rtp', Decode::wire($response->data->type));
         $this->assertEquals('John Doe RTP', $response->data->name);
         $this->assertEquals('John Doe', $response->data->beneficiaryName);
