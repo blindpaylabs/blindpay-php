@@ -434,15 +434,15 @@ class BankAccountsTest extends TestCase
             'type' => 'rtp',
             'name' => 'John Doe RTP',
             'beneficiary_name' => 'John Doe',
-            'routing_number' => '121000358',
-            'account_number' => '325203027578',
+            'routing_number' => '012345678',
+            'account_number' => '1001001234',
             'address_line_1' => 'Street of the fools',
             'address_line_2' => null,
             'city' => 'Fools City',
             'state_province_region' => 'FL',
             'country' => 'US',
             'postal_code' => '22599',
-            'created_at' => '2025-09-30T04:23:30.823Z',
+            'created_at' => '2021-01-01T00:00:00Z',
         ];
 
         $this->mockResponse($mockedRtpAccount);
@@ -451,8 +451,8 @@ class BankAccountsTest extends TestCase
             customerId: 're_000000000000',
             name: 'John Doe RTP',
             beneficiaryName: 'John Doe',
-            routingNumber: '121000358',
-            accountNumber: '325203027578',
+            routingNumber: '012345678',
+            accountNumber: '1001001234',
             addressLine1: 'Street of the fools',
             addressLine2: null,
             city: 'Fools City',
@@ -471,8 +471,8 @@ class BankAccountsTest extends TestCase
         $this->assertEquals('rtp', Decode::wire($response->data->type));
         $this->assertEquals('John Doe RTP', $response->data->name);
         $this->assertEquals('John Doe', $response->data->beneficiaryName);
-        $this->assertEquals('121000358', $response->data->routingNumber);
-        $this->assertEquals('325203027578', $response->data->accountNumber);
+        $this->assertEquals('012345678', $response->data->routingNumber);
+        $this->assertEquals('1001001234', $response->data->accountNumber);
         $this->assertEquals('Street of the fools', $response->data->addressLine1);
         $this->assertNull($response->data->addressLine2);
         $this->assertEquals('Fools City', $response->data->city);
